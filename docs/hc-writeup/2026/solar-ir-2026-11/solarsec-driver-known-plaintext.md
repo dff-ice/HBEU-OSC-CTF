@@ -13,7 +13,7 @@ comments: true
 
 > 比赛：2026年11月solar应急响应公益月赛　方向：Reverse　作者：党樊樊（1ce战队）
 >
-> 本文整理自 1ce 战队原始解题记录，仅对赛事授权附件进行离线分析。公开稿已移除真实 Flag、回执令牌和账号；题目附件及解密后的文档不随稿发布。
+> 本文整理自 1ce 战队原始解题记录，仅对赛事授权附件进行离线分析。正文已移除真实 Flag、回执令牌和账号；随文提供原始题目附件，解密后的文档仅在本地生成。
 
 ## 题目信息
 
@@ -21,6 +21,12 @@ comments: true
 - **题目目标：** 分析两个 Windows 驱动和辅助程序，恢复加密 Word 文档。
 - **关键线索：** 隐藏代码节、`RDSEED` 的 VM-exit 分发路径，以及 DOCX 的 ZIP 文件头。
 
+原始题目附件：[solarsec-202611.zip](assets/solarsec-202611.zip)。压缩包包含下表中的全部四个文件，下载后可在 PowerShell 中解压：
+
+```powershell
+Expand-Archive -LiteralPath .\solarsec-202611.zip -DestinationPath .\solarsec_202611
+Set-Location .\solarsec_202611
+```
 
 | 文件 | 大小 | 用途 |
 | --- | ---: | --- |
@@ -233,7 +239,7 @@ ZIP 文件头在这里是用于推导的明文假设；解出后对整个 ZIP �
 
 ## 核心代码
 
-完整脚本：[solarsec-solve.py](assets/solarsec-solve.py)。使用 Python 3.8 或更新版本，仅依赖标准库。脚本校验文件尾、长度、ZIP CRC，并统计 Word 文本中的 Flag；公开输出已脱敏。
+将下方完整代码保存为 `solarsec-solve.py`，放到解压后的题目目录中。使用 Python 3.8 或更新版本，仅依赖标准库。脚本校验文件尾、长度、ZIP CRC，并统计 Word 文本中的 Flag；公开输出已脱敏。
 
 ```python
 # SPDX-License-Identifier: GPL-3.0-only
@@ -322,7 +328,7 @@ if __name__ == "__main__":
 ## 结果验证
 
 
-将题目提供的 `flag.docx.enced` 放到工作目录，并下载 [解密脚本](assets/solarsec-solve.py)。在该工作目录执行：
+在解压后的题目目录中，将“核心代码”一节完整保存为 `solarsec-solve.py`，与 `flag.docx.enced` 放在一起，然后执行：
 
 ```powershell
 python .\solarsec-solve.py .\flag.docx.enced --out .\flag.docx
